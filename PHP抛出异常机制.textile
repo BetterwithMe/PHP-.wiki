@@ -1,0 +1,43 @@
+<?php
+$num = 0;
+try {
+echo 1/$num;
+6 } catch (Exception $e){
+echo $e->getMessage();
+}
+?>
+
+PHP中什么是异常：
+　　程序在运行中出现不符合预期的情况，允许发生（你也不想让他出现不正常的情况）但他是一种不正常的情况，按照我们的正常逻辑本不该出的错误，但仍然会出现的错误，属于逻辑和业务流程的错误，而不是编译或者语法上的错误。
+
+
+PHP中什么是错误：
+　　属于php脚本自身的问题，大部分情况是由错误的语法，服务器环境导致，使得编译器无法通过检查，甚至无法运行的情况。warning、notice都是错误，只是他们的级别不同而已，并且错误是不能被try-catch捕获的。
+
+Fatal Error:致命错误（脚本终止运行）
+E_ERROR // 致命的运行错误，错误无法恢复，暂停执行脚本
+E_CORE_ERROR // PHP启动时初始化过程中的致命错误
+E_COMPILE_ERROR // 编译时致命性错，就像由Zend脚本引擎生成了一个E_ERROR
+E_USER_ERROR // 自定义错误消息。像用PHP函数trigger_error（错误类型设置为：E_USER_ERROR）
+
+Parse Error：编译时解析错误，语法错误（脚本终止运行）
+E_PARSE //编译时的语法解析错误
+
+Warning Error：警告错误（仅给出提示信息，脚本不终止运行）
+E_WARNING // 运行时警告 (非致命错误)。
+E_CORE_WARNING // PHP初始化启动过程中发生的警告 (非致命错误) 。
+E_COMPILE_WARNING // 编译警告
+E_USER_WARNING // 用户产生的警告信息
+
+Notice Error：通知错误（仅给出通知信息，脚本不终止运行）
+E_NOTICE // 运行时通知。表示脚本遇到可能会表现为错误的情况.
+E_USER_NOTICE // 用户产生的通知信息。
+
+set_error_handler() 这个函数用于捕获错误，设置一个用户自定义的错误处理函数。
+register_shutdown_function()捕获PHP的错误：Fatal Error、Parse Error等，这个方法是PHP脚本执行结束前最后一个调用的函数，比如脚本错误、die()、exit、异常、正常结束都会调用，多么牛逼的一个函数啊！通过这个函数就可以在脚本结束前判断这次执行是否有错误产生，这时就要借助于一个函数：error_get_last()；这个函数可以拿到本次执行产生的所有错误。error_get_last();返回的信息：
+　　[type]           - 错误类型
+　　[message] - 错误消息
+　　[file]              - 发生错误所在的文件
+　　[line]             - 发生错误所在的行
+set_exception_handler()设置默认的异常处理程序，用在没有用try/catch块来捕获的异常，也就是说不管你抛出的异常有没有人捕获，如果没有人捕获就会进入到该方法中，并且在回调函数调用后异常会中止。
+
